@@ -1,0 +1,30 @@
+/**
+ * Toggle Input Styles
+ */
+
+/* Container styling */
+:host {
+    display: block;
+}
+
+/* Label styling */
+.slds-form-element__label {
+    margin-bottom: 0.25rem;
+}
+
+.label-text {
+    font-weight: 400;
+    color: var(--slds-c-form-element-label-color, #181818);
+}
+
+/* Required indicator */
+.slds-required {
+    color: var(--slds-c-text-color-error, #c23934);
+    margin-right: 0.125rem;
+}
+
+/* Error message */
+.slds-form-element__help {
+    margin-top: 0.25rem;
+    font-size: 0.75rem;
+}

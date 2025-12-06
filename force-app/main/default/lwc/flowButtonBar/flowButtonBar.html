@@ -1,0 +1,89 @@
+<!--
+    Flow Button Bar Component Template
+    Renders configurable buttons in horizontal or vertical orientation
+-->
+<template>
+    <!-- Optional line above buttons -->
+    <template lwc:if={lineAbove}>
+        <hr class="slds-m-vertical_small">
+    </template>
+
+    <!-- Button container -->
+    <template lwc:if={hasButtons}>
+        <!-- Horizontal Layout -->
+        <template lwc:if={isHorizontal}>
+            <div class="slds-clearfix">
+                <div class={alignmentClass}>
+                    <!-- Grouped as toggle/button group -->
+                    <template lwc:if={groupAsToggle}>
+                        <lightning-button-group>
+                            <template for:each={buttons} for:item="button" for:index="index">
+                                <lightning-button
+                                    key={button.value}
+                                    label={button.label}
+                                    variant={button.variant.value}
+                                    icon-name={button.iconName}
+                                    icon-position={button.iconPosition}
+                                    data-value={button.value}
+                                    data-index={index}
+                                    onclick={handleButtonClick}>
+                                </lightning-button>
+                            </template>
+                        </lightning-button-group>
+                    </template>
+
+                    <!-- Individual buttons (not grouped) -->
+                    <template lwc:else>
+                        <div class={notToggleClass}>
+                            <template for:each={buttons} for:item="button" for:index="index">
+                                <lightning-button
+                                    key={button.value}
+                                    label={button.label}
+                                    variant={button.variant.value}
+                                    icon-name={button.iconName}
+                                    icon-position={button.iconPosition}
+                                    data-value={button.value}
+                                    data-index={index}
+                                    onclick={handleButtonClick}>
+                                </lightning-button>
+                            </template>
+                        </div>
+                    </template>
+                </div>
+            </div>
+        </template>
+
+        <!-- Vertical Layout -->
+        <template lwc:else>
+            <div class="vertical-button-container">
+                <template for:each={buttons} for:item="button" for:index="index">
+                    <div
+                        key={button.value}
+                        class="slds-box slds-grid slds-wrap slds-grid_vertical-stretch slds-m-bottom_x-small">
+                        <!-- Description text (left side) -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_10-of-12 slds-shrink-none slds-p-right_small slds-p-vertical_x-small">
+                            <span class="description-text">{button.descriptionText}</span>
+                        </div>
+                        <!-- Button (right side) -->
+                        <div class="slds-col slds-size_1-of-1 slds-large-size_2-of-12 slds-align_absolute-center slds-shrink-none">
+                            <lightning-button
+                                label={button.label}
+                                variant={button.variant.value}
+                                icon-name={button.iconName}
+                                icon-position={button.iconPosition}
+                                data-value={button.value}
+                                data-index={index}
+                                onclick={handleButtonClick}>
+                            </lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </div>
+        </template>
+    </template>
+
+    <!-- Optional line below buttons -->
+    <template lwc:if={lineBelow}>
+        <hr class="slds-m-vertical_small">
+    </template>
+</template>

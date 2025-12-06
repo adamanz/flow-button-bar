@@ -1,0 +1,43 @@
+<!--
+    Toggle Input Component Template
+    Button group for single or multi-select options
+-->
+<template>
+    <div class="slds-form-element">
+        <!-- Label Row -->
+        <div class="slds-form-element__label slds-grid slds-grid_vertical-align-center">
+            <template lwc:if={required}>
+                <abbr class="slds-required" title="required">*</abbr>
+            </template>
+            <span class="label-text">{label}</span>
+            <template lwc:if={showHelpText}>
+                <lightning-helptext
+                    class="slds-m-left_xx-small"
+                    content={helpText}>
+                </lightning-helptext>
+            </template>
+        </div>
+
+        <!-- Button Group -->
+        <div class="slds-form-element__control">
+            <lightning-button-group>
+                <template for:each={options} for:item="option">
+                    <lightning-button
+                        key={option.value}
+                        label={option.label}
+                        value={option.value}
+                        variant={option.variant}
+                        onclick={handleToggleClick}>
+                    </lightning-button>
+                </template>
+            </lightning-button-group>
+        </div>
+
+        <!-- Error Message -->
+        <template lwc:if={showError}>
+            <div class="slds-form-element__help slds-text-color_error">
+                {errorMessage}
+            </div>
+        </template>
+    </div>
+</template>

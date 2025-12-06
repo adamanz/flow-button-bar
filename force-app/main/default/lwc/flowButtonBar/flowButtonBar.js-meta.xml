@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Flow Button Bar</masterLabel>
+    <description>A configurable button bar for Flow screens supporting navigation and selection modes with customizable styling, icons, and layouts.</description>
+
+    <targets>
+        <target>lightning__FlowScreen</target>
+    </targets>
+
+    <targetConfigs>
+        <targetConfig targets="lightning__FlowScreen">
+            <!-- Use Custom Property Editor for configuration -->
+            <propertyType name="T" extends="SObject" label="Object Type" description="Select the object type"/>
+
+            <!-- Configuration Properties -->
+            <property name="alignment"
+                      type="String"
+                      label="Button Alignment"
+                      description="Horizontal alignment of buttons: left, center, or right"
+                      default="right"/>
+
+            <property name="orientation"
+                      type="String"
+                      label="Orientation"
+                      description="Layout orientation: horizontal or vertical"
+                      default="horizontal"/>
+
+            <property name="showLines"
+                      type="String"
+                      label="Show Separator Lines"
+                      description="Display separator lines: none, above, below, or both"
+                      default="none"/>
+
+            <property name="groupAsToggle"
+                      type="Boolean"
+                      label="Group as Button Group"
+                      description="Display horizontal buttons as a connected button group"
+                      default="false"/>
+
+            <property name="doNotTransitionOnClick"
+                      type="Boolean"
+                      label="Selection Mode (No Navigation)"
+                      description="When true, clicking buttons does not trigger Flow navigation. Use for selection-style buttons."
+                      default="false"/>
+
+            <!-- Button Configuration (JSON string) -->
+            <property name="buttons"
+                      type="String"
+                      label="Buttons Configuration"
+                      description="JSON array of button objects with label, value, variant, iconName, iconPosition, and descriptionText properties"/>
+
+            <!-- Output Property -->
+            <property name="selectedValue"
+                      type="String"
+                      label="Selected Value"
+                      description="The value of the clicked/selected button"
+                      role="outputOnly"/>
+
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

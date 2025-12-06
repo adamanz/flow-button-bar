@@ -1,0 +1,42 @@
+/**
+ * Flow Button Bar Styles
+ * Clean, minimal styling for the button bar component
+ */
+
+/* Spacing between individual (non-grouped) buttons */
+.notToggle lightning-button + lightning-button {
+    padding-left: 0.5rem;
+}
+
+/* Vertical layout container */
+.vertical-button-container {
+    width: 100%;
+}
+
+/* Description text styling for vertical buttons */
+.description-text {
+    color: var(--slds-c-text-body-color, #080707);
+    font-size: var(--slds-c-text-body-font-size, 0.875rem);
+    line-height: 1.5;
+}
+
+/* Ensure buttons are full width in vertical mobile view */
+@media (max-width: 768px) {
+    .vertical-button-container .slds-box {
+        text-align: center;
+    }
+
+    .vertical-button-container .slds-large-size_2-of-12 {
+        margin-top: 0.5rem;
+    }
+}
+
+/* Hover effect for vertical button rows */
+.vertical-button-container .slds-box:hover {
+    background-color: var(--slds-c-card-color-background-hover, #f3f3f3);
+}
+
+/* Selected state for selection mode */
+:host([data-selected="true"]) lightning-button {
+    --slds-c-button-brand-color-background: var(--slds-c-button-brand-color-background-active);
+}

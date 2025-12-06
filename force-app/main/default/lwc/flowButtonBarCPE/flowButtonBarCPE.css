@@ -1,0 +1,99 @@
+/**
+ * Flow Button Bar CPE Styles
+ */
+
+/* Button list container */
+.button-list-container {
+    min-height: 100px;
+}
+
+/* Button row styling */
+.button-row {
+    background-color: var(--slds-c-card-color-background, #ffffff);
+    border: 1px solid var(--slds-c-card-color-border, #e5e5e5);
+    border-radius: 0.25rem;
+    margin-bottom: 0.25rem;
+    transition: background-color 0.15s ease;
+}
+
+.button-row:hover {
+    background-color: var(--slds-c-card-color-background-hover, #f3f3f3);
+}
+
+/* Drag handle styling */
+.drag-handle {
+    cursor: grab;
+    opacity: 0.5;
+    transition: opacity 0.15s ease;
+}
+
+.drag-handle:hover {
+    opacity: 1;
+}
+
+.drag-handle:active {
+    cursor: grabbing;
+}
+
+/* Dropzone styling */
+.dropzone {
+    height: 4px;
+    margin: 2px 0;
+    border-radius: 2px;
+    transition: all 0.15s ease;
+}
+
+.dropzone.drop-active {
+    height: 40px;
+    background-color: var(--slds-c-button-brand-color-background, #0176d3);
+    opacity: 0.3;
+}
+
+/* Drag over state for rows */
+.button-row.drag-over {
+    border-color: var(--slds-c-button-brand-color-background, #0176d3);
+    box-shadow: 0 0 0 1px var(--slds-c-button-brand-color-background, #0176d3);
+}
+
+/* Button actions */
+.button-actions {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+}
+
+.button-row:hover .button-actions {
+    opacity: 1;
+}
+
+/* Modal dropdown positioning */
+.slds-dropdown {
+    position: absolute;
+    z-index: 9000;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 0.25rem;
+    box-shadow: 0 2px 3px 0 rgba(0, 0, 0, 0.16);
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.slds-listbox__item {
+    text-align: center;
+}
+
+/* Settings section spacing */
+c-toggle-input {
+    display: block;
+    margin-bottom: 0.75rem;
+}
+
+/* Modal styling fixes */
+.slds-modal__header {
+    position: relative;
+}
+
+.slds-modal__close {
+    position: absolute;
+    right: 0.75rem;
+    top: 0.75rem;
+}

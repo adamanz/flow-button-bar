@@ -1,0 +1,353 @@
+<!--
+    Flow Button Bar - Custom Property Editor Template
+    Configuration interface for the Flow Button Bar component
+-->
+<template>
+    <div class="slds-p-around_small">
+        <lightning-accordion
+            allow-multiple-sections-open
+            active-section-name={openAccordionSections}>
+
+            <!-- BUTTONS SECTION -->
+            <lightning-accordion-section label="Buttons" name="buttons">
+                <div class="button-list-container" ondrop={handleContainerDrop}>
+
+                    <!-- Button List with Drag/Drop -->
+                    <template for:each={buttons} for:item="button" for:index="index">
+                        <div
+                            class="dropzone"
+                            data-index={index}
+                            key={button.value}
+                            ondragover={handleDropzoneDragOver}
+                            ondragleave={handleDragLeave}>
+                        </div>
+
+                        <div
+                            class="slds-grid slds-grid_vertical-align-center button-row slds-p-around_xx-small"
+                            key={button.value}
+                            data-index={index}
+                            ondragover={handleRowContainerDragOver}
+                            ondragleave={handleDragLeave}>
+
+                            <!-- Drag Handle -->
+                            <div class="slds-p-right_x-small">
+                                <lightning-icon
+                                    icon-name="utility:drag_and_drop"
+                                    size="x-small"
+                                    class="drag-handle"
+                                    draggable="true"
+                                    data-index={index}
+                                    ondragstart={handleDragStart}>
+                                </lightning-icon>
+                            </div>
+
+                            <!-- Button Preview & Info -->
+                            <div class="slds-col slds-grow">
+                                <lightning-button
+                                    label={button.label}
+                                    variant={button.variant.value}
+                                    icon-name={button.iconName}
+                                    icon-position={button.iconPosition}
+                                    data-index={index}
+                                    onclick={handleButtonOpenClick}>
+                                </lightning-button>
+                                <div class="slds-text-body_small slds-text-color_weak slds-p-top_xx-small">
+                                    Value: {button.value}
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="slds-p-left_x-small button-actions">
+                                <lightning-button-icon
+                                    icon-name="utility:edit"
+                                    variant="bare"
+                                    size="small"
+                                    data-index={index}
+                                    onclick={handleButtonOpenClick}
+                                    alternative-text="Edit button">
+                                </lightning-button-icon>
+                                <lightning-button-icon
+                                    icon-name="utility:delete"
+                                    variant="bare"
+                                    size="small"
+                                    data-index={index}
+                                    onclick={handleButtonDeleteClick}
+                                    alternative-text="Delete button">
+                                </lightning-button-icon>
+                            </div>
+                        </div>
+                    </template>
+
+                    <!-- Final Dropzone -->
+                    <div
+                        class="dropzone"
+                        data-index={buttons.length}
+                        ondragover={handleDropzoneDragOver}
+                        ondragleave={handleDragLeave}>
+                    </div>
+
+                    <!-- Action Links -->
+                    <div class="slds-p-vertical_small slds-text-align_center">
+                        <template lwc:if={newButtonDisabled}>
+                            <span class="slds-text-color_weak">Maximum buttons reached</span>
+                        </template>
+                        <template lwc:else>
+                            <lightning-button
+                                label="Add Button"
+                                icon-name="utility:add"
+                                variant="base"
+                                onclick={handleNewButtonClick}>
+                            </lightning-button>
+                        </template>
+
+                        <lightning-button
+                            label="Preview"
+                            icon-name="utility:preview"
+                            variant="base"
+                            class="slds-m-left_small"
+                            onclick={handleShowPreviewClick}>
+                        </lightning-button>
+                    </div>
+                </div>
+            </lightning-accordion-section>
+
+            <!-- SETTINGS SECTION -->
+            <lightning-accordion-section label="Settings" name="settings">
+                <div class="slds-p-around_x-small">
+
+                    <!-- Orientation Toggle -->
+                    <c-toggle-input
+                        label={inputValues.orientation.label}
+                        name="orientation"
+                        options={orientationOptions}
+                        value={inputValues.orientation.value}
+                        ontogglechange={handleToggleChange}>
+                    </c-toggle-input>
+
+                    <!-- Alignment (horizontal only) -->
+                    <template lwc:if={isHorizontal}>
+                        <c-toggle-input
+                            label={inputValues.alignment.label}
+                            name="alignment"
+                            options={alignmentOptions}
+                            value={inputValues.alignment.value}
+                            ontogglechange={handleToggleChange}>
+                        </c-toggle-input>
+
+                        <c-toggle-input
+                            label={inputValues.groupAsToggle.label}
+                            name="groupAsToggle"
+                            help-text="Display buttons as a connected button group"
+                            options={clickActionOptions}
+                            value={inputValues.groupAsToggle.value}
+                            ontogglechange={handleToggleChange}>
+                        </c-toggle-input>
+                    </template>
+
+                    <!-- Selection Mode -->
+                    <c-toggle-input
+                        label={inputValues.doNotTransitionOnClick.label}
+                        name="doNotTransitionOnClick"
+                        help-text="When enabled, clicking buttons doesn't navigate the flow. Use for selection-style buttons."
+                        options={clickActionOptions}
+                        value={inputValues.doNotTransitionOnClick.value}
+                        ontogglechange={handleToggleChange}>
+                    </c-toggle-input>
+
+                    <!-- Show Lines -->
+                    <lightning-combobox
+                        name="showLines"
+                        label={inputValues.showLines.label}
+                        value={inputValues.showLines.value}
+                        options={showLinesOptions}
+                        field-level-help="Add separator lines above and/or below the button bar"
+                        onchange={handleComboboxChange}>
+                    </lightning-combobox>
+                </div>
+            </lightning-accordion-section>
+        </lightning-accordion>
+    </div>
+
+    <!-- BUTTON EDIT MODAL -->
+    <template lwc:if={showModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        onclick={handleModalCancelClick}
+                        alternative-text="Close">
+                    </lightning-button-icon>
+                    <h2 class="slds-modal__title">
+                        {modalIsNewButton ? 'Add Button' : 'Edit Button'}
+                    </h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <!-- Button Preview -->
+                    <div class="slds-text-align_center slds-p-bottom_medium">
+                        <div class="slds-text-title_caps slds-p-bottom_x-small">Preview</div>
+                        <lightning-button
+                            label={selectedButton.label}
+                            variant={selectedButton.variant.value}
+                            icon-name={selectedButton.iconName}
+                            icon-position={selectedButton.iconPosition}>
+                        </lightning-button>
+                    </div>
+
+                    <hr class="slds-m-vertical_small">
+
+                    <!-- Button Configuration -->
+                    <div class="slds-grid slds-wrap slds-gutters_x-small">
+                        <!-- Label -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                            <lightning-input
+                                label="Label"
+                                value={selectedButton.label}
+                                onchange={handleModalLabelChange}
+                                onblur={handleModalLabelBlur}
+                                required>
+                            </lightning-input>
+                        </div>
+
+                        <!-- Value -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                            <lightning-input
+                                label="Value"
+                                value={selectedButton.value}
+                                onchange={handleModalValueChange}
+                                field-level-help="The value returned to the flow when this button is clicked"
+                                required>
+                            </lightning-input>
+                        </div>
+
+                        <!-- Variant -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                            <div class="slds-form-element">
+                                <label class="slds-form-element__label">Variant (Color)</label>
+                                <div class="slds-form-element__control slds-dropdown-trigger slds-dropdown-trigger_click">
+                                    <template lwc:if={inputValues.doNotTransitionOnClick.value}>
+                                        <lightning-input
+                                            value={selectedButton.variant.label}
+                                            disabled
+                                            field-level-help="Variants disabled in Selection Mode">
+                                        </lightning-input>
+                                    </template>
+                                    <template lwc:else>
+                                        <lightning-input
+                                            value={selectedButton.variant.label}
+                                            onfocus={handleStyleFocus}
+                                            onblur={handleStyleBlur}
+                                            readonly>
+                                        </lightning-input>
+                                        <template lwc:if={displayVariants}>
+                                            <div class="slds-dropdown slds-dropdown_fluid slds-dropdown_left" role="listbox">
+                                                <ul class="slds-listbox slds-listbox_vertical">
+                                                    <template for:each={variantOptions} for:item="variant">
+                                                        <li role="presentation" class="slds-listbox__item slds-p-around_xx-small" key={variant.value}>
+                                                            <lightning-button
+                                                                label={variant.label}
+                                                                variant={variant.value}
+                                                                onmousedown={handleStyleSelect}>
+                                                            </lightning-button>
+                                                        </li>
+                                                    </template>
+                                                </ul>
+                                            </div>
+                                        </template>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Icon Position -->
+                        <div class="slds-col slds-size_1-of-2 slds-p-bottom_small">
+                            <template lwc:if={selectedButton.iconName}>
+                                <lightning-radio-group
+                                    label="Icon Position"
+                                    name="iconPosition"
+                                    type="button"
+                                    options={positionOptions}
+                                    value={selectedButton.iconPosition}
+                                    onchange={handleIconPositionChange}>
+                                </lightning-radio-group>
+                            </template>
+                        </div>
+
+                        <!-- Description (Vertical only) -->
+                        <div class="slds-col slds-size_1-of-1">
+                            <lightning-input
+                                label="Description Text"
+                                value={selectedButton.descriptionText}
+                                onchange={handleModalDescriptionChange}
+                                disabled={isHorizontal}
+                                field-level-help="Description shown next to button in vertical layout">
+                            </lightning-input>
+                        </div>
+                    </div>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <template lwc:if={!modalIsNewButton}>
+                        <lightning-button
+                            label="Delete"
+                            variant="destructive-text"
+                            onclick={handleButtonDeleteClick}
+                            class="slds-float_left">
+                        </lightning-button>
+                    </template>
+                    <lightning-button
+                        label="Cancel"
+                        onclick={handleModalCancelClick}>
+                    </lightning-button>
+                    <lightning-button
+                        label="Save"
+                        variant="brand"
+                        onclick={handleModalSaveClick}
+                        class="slds-m-left_x-small">
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+
+    <!-- PREVIEW MODAL -->
+    <template lwc:if={showPreviewModal}>
+        <section role="dialog" tabindex="-1" class="slds-modal slds-fade-in-open slds-modal_medium" aria-modal="true">
+            <div class="slds-modal__container">
+                <header class="slds-modal__header">
+                    <lightning-button-icon
+                        icon-name="utility:close"
+                        variant="bare-inverse"
+                        class="slds-modal__close"
+                        onclick={handlePreviewModalClose}
+                        alternative-text="Close">
+                    </lightning-button-icon>
+                    <h2 class="slds-modal__title">Preview</h2>
+                </header>
+
+                <div class="slds-modal__content slds-p-around_medium">
+                    <c-flow-button-bar
+                        buttons={buttons}
+                        orientation={inputValues.orientation.value}
+                        alignment={inputValues.alignment.value}
+                        group-as-toggle={inputValues.groupAsToggle.value}
+                        do-not-transition-on-click={inputValues.doNotTransitionOnClick.value}
+                        preview-mode="true">
+                    </c-flow-button-bar>
+                </div>
+
+                <footer class="slds-modal__footer">
+                    <lightning-button
+                        label="Close"
+                        onclick={handlePreviewModalClose}>
+                    </lightning-button>
+                </footer>
+            </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+</template>
