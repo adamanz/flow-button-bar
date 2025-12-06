@@ -180,9 +180,7 @@
                         onclick={handleModalCancelClick}
                         alternative-text="Close">
                     </lightning-button-icon>
-                    <h2 class="slds-modal__title">
-                        {modalIsNewButton ? 'Add Button' : 'Edit Button'}
-                    </h2>
+                    <h2 class="slds-modal__title">{modalTitle}</h2>
                 </header>
 
                 <div class="slds-modal__content slds-p-around_medium">
@@ -290,7 +288,7 @@
                 </div>
 
                 <footer class="slds-modal__footer">
-                    <template lwc:if={!modalIsNewButton}>
+                    <template lwc:if={isEditingExistingButton}>
                         <lightning-button
                             label="Delete"
                             variant="destructive-text"

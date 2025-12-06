@@ -11,9 +11,6 @@
 
     <targetConfigs>
         <targetConfig targets="lightning__FlowScreen">
-            <!-- Use Custom Property Editor for configuration -->
-            <propertyType name="T" extends="SObject" label="Object Type" description="Select the object type"/>
-
             <!-- Configuration Properties -->
             <property name="alignment"
                       type="String"
@@ -27,11 +24,17 @@
                       description="Layout orientation: horizontal or vertical"
                       default="horizontal"/>
 
-            <property name="showLines"
-                      type="String"
-                      label="Show Separator Lines"
-                      description="Display separator lines: none, above, below, or both"
-                      default="none"/>
+            <property name="lineAbove"
+                      type="Boolean"
+                      label="Show Line Above"
+                      description="Display a separator line above the button bar"
+                      default="false"/>
+
+            <property name="lineBelow"
+                      type="Boolean"
+                      label="Show Line Below"
+                      description="Display a separator line below the button bar"
+                      default="false"/>
 
             <property name="groupAsToggle"
                       type="Boolean"

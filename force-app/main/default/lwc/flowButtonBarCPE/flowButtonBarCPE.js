@@ -127,6 +127,14 @@ export default class FlowButtonBarCPE extends LightningElement {
         return this.buttons.length >= MAX_BUTTONS;
     }
 
+    get modalTitle() {
+        return this.modalIsNewButton ? 'Add Button' : 'Edit Button';
+    }
+
+    get isEditingExistingButton() {
+        return !this.modalIsNewButton;
+    }
+
     // ============================================
     // Lifecycle Hooks
     // ============================================
